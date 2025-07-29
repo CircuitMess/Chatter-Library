@@ -122,7 +122,7 @@ void BatteryService::calibrate(){
 	for(int i = 0; i < MeasureCount; i++){
 		sum += esp_adc_cal_raw_to_voltage(analogRead(CALIB_READ), &calChars) * Factor;
 	}
-	const uint16_t volt = std::round(sum / (float) MeasureCount);
+	const uint16_t volt = round(sum / (float) MeasureCount);
 
 	calibOffset = CalibRef - volt;
 
